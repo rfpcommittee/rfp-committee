@@ -227,3 +227,6 @@ rfp_final_table.csv
 # Automated tests are kept on the local machine only
 tests/
 .pytest_cache/
+final_docs/
+ai_evaluation/
+ai_evaluation_all/

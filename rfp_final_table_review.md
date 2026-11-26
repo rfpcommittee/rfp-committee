@@ -53,7 +53,7 @@ The same `id` must be used for a question in every file; the rules are in the RE
 ### 4.1 The command-line script is not an official calculation
 
 - It merges three existing result files with an outer merge on `Target`. A language absent from a file gets `NaN` and 0 marks, but the OVERALL line averages the score columns ignoring `NaN` while the marks columns count it as 0, so the two are computed on different sets of languages.
-- A different spelling of a language (for example "Manipuri" and "Manipuri (Meitei)") creates two partly empty rows without a warning.
+- A different spelling of a language (for example "Manipuri" and "Manipuri Bengali") creates two partly empty rows without a warning.
 - A missing metric file only prints a `[note]` and the result still looks complete.
 - `--bidder` appears in the printed title only; the defaults are `sarvam_*`; scores are not range-checked.
 - **Advice:** use the app for the official marks (the README says so). If the script is kept, add a check for the 13 languages and a clear warning for partial results.

@@ -35,7 +35,7 @@ import rfp_final_table as rft
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-LANGUAGES = ["Assamese", "Bengali", "Gujarati", "Kannada", "Konkani", "Malayalam", "Manipuri (Meitei)",
+LANGUAGES = ["Assamese", "Bengali", "Gujarati", "Kannada", "Konkani", "Malayalam", "Manipuri",
              "Marathi", "Odia", "Punjabi", "Tamil", "Telugu", "Urdu"]
 SOURCES = ("English", "Hindi")
 HINDI = "Hindi"                      # extra target: English to Hindi, reference = the Hindi source file; reported, not averaged
@@ -65,12 +65,12 @@ def _key(s):
 
 
 def _slug(lang):
-    """Column prefix of a language: lower case, words joined by underscores (manipuri_meitei)."""
+    """Column prefix of a language: lower case, words joined by underscores (manipuri)."""
     return re.sub(r"[^a-z0-9]+", "_", lang.lower()).strip("_")
 
 
 _LANG_MAP = {_key(lang): lang for lang in LANGUAGES}
-_LANG_MAP.update({"manipuri": "Manipuri (Meitei)", "meitei": "Manipuri (Meitei)"})
+_LANG_MAP.update({"manipuribengali": "Manipuri"})          # Manipuri is tested in the Bengali script only
 _SRC_MAP = {"english": "English", "en": "English", "eng": "English",
             "hindi": "Hindi", "hi": "Hindi", "hin": "Hindi"}
 
@@ -183,11 +183,11 @@ def _devanagari_share(texts):
 
 
 def language_from_filename(name):
-    """Languages named in a file name: reference_tamil.csv -> {'Tamil'}; reference_manipuri_meitei.csv ->
-    {'Manipuri (Meitei)'}. An empty set means none was recognised, more than one means the name is ambiguous."""
+    """Languages named in a file name: reference_tamil.csv -> {'Tamil'}; reference_manipuri.csv ->
+    {'Manipuri'}. An empty set means none was recognised, more than one means the name is ambiguous."""
     rest = _key(os.path.splitext(os.path.basename(str(name)))[0])
     found = set()
-    for k, lang in sorted(_LANG_MAP.items(), key=lambda kv: -len(kv[0])):      # longest first: 'manipurimeitei' before 'manipuri'
+    for k, lang in sorted(_LANG_MAP.items(), key=lambda kv: -len(kv[0])):      # longest first: 'manipuribengali' before 'bengali'
         if k in rest:
             found.add(lang)
             rest = rest.replace(k, "")

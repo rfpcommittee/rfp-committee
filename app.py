@@ -383,7 +383,7 @@ All files are **CSV, UTF-8** (in Excel: Save As, "CSV UTF-8"). Every question is
 | `reference` | `reference_<language>.csv`, 13 files | `id, question, option_a, option_b, option_c, option_d` |
 | `vendor` | `vendor_<source>_<language>.csv`, 27 files (one per language pair) | `id, question, option_a, option_b, option_c, option_d` |
 
-- **Languages in the file names:** `assamese, bengali, gujarati, kannada, konkani, malayalam, manipuri_meitei, marathi,
+- **Languages in the file names:** `assamese, bengali, gujarati, kannada, konkani, malayalam, manipuri, marathi,
   odia, punjabi, tamil, telugu, urdu`. A reference file is named like `reference_tamil.csv`.
 - **Vendor files:** the source language (`english` or `hindi`) comes first, then the target language:
   `vendor_english_tamil.csv` is English to Tamil and `vendor_hindi_tamil.csv` is Hindi to Tamil. The source and the target

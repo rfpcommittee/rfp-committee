@@ -139,7 +139,7 @@ In the app you upload the two source files in their two boxes, and the 13 refere
 
 ### File names: the language comes from the name
 
-`<language>` is one of: `assamese`, `bengali`, `gujarati`, `kannada`, `konkani`, `malayalam`, `manipuri_meitei`, `marathi`, `odia`, `punjabi`, `tamil`, `telugu`, `urdu`. The app reads the language of a reference file, and the **source and target language of a vendor file, from the file name** (upper or lower case, `-` or `_` or a space all work; `manipuri` alone also works). So `reference_tamil.csv` is the Tamil reference, `vendor_english_tamil.csv` is the vendor's English-to-Tamil output and `vendor_hindi_tamil.csv` is the Hindi-to-Tamil output. The source (`english` or `hindi`) comes first, then the target language. A vendor name must show exactly one source and one language. A name with no language, with two languages, two files for the same language (or the same pair), or a vendor file uploaded among the reference files (or the other way round), is reported as an error.
+`<language>` is one of: `assamese`, `bengali`, `gujarati`, `kannada`, `konkani`, `malayalam`, `manipuri`, `marathi`, `odia`, `punjabi`, `tamil`, `telugu`, `urdu`. The app reads the language of a reference file, and the **source and target language of a vendor file, from the file name** (upper or lower case, `-` or `_` or a space all work). **Manipuri is tested in the Bengali script only**: the Manipuri reference and the vendor output must be in the Bengali script (`manipuri_bengali` in a file name also works). So `reference_tamil.csv` is the Tamil reference, `vendor_english_tamil.csv` is the vendor's English-to-Tamil output and `vendor_hindi_tamil.csv` is the Hindi-to-Tamil output. The source (`english` or `hindi`) comes first, then the target language. A vendor name must show exactly one source and one language. A name with no language, with two languages, two files for the same language (or the same pair), or a vendor file uploaded among the reference files (or the other way round), is reported as an error.
 
 ### The id rules (so that ids never clash)
 
@@ -172,7 +172,7 @@ The dummy example is in the **`sample_data`** folder of the project, next to `ap
 sample_data/
   source/      source_english.csv, source_hindi.csv
   reference/   reference_assamese.csv ... reference_urdu.csv        (13 files)
-  vendor/      vendor_english_assamese.csv ... vendor_hindi_urdu.csv and vendor_english_hindi.csv (24 of the 27 files: both Manipuri (Meitei) files and Hindi-to-Urdu were left out on purpose, so the sample result shows the disqualification message)
+  vendor/      vendor_english_assamese.csv ... vendor_hindi_urdu.csv and vendor_english_hindi.csv (all 27 files, every question answered, so the sample runs without warnings)
 ```
 
 The folder is also on GitHub. The app itself has no sample switch or download button. The files are **dummy**: the reference text is placeholder text that was not checked by native speakers, and the "vendor output" is the reference with some words removed or replaced. Do not use them as results. Recreate them with `python make_sample_data.py` (close the files in Excel first).
